@@ -1,11 +1,14 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:xhtml="http://www.w3.org/1999/xhtml"
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://afmcoding.com/</loc>
-    <lastmod>2026-11-09</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>1.0</priority>
+    <lastmod>2026-11-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://afmcoding.com/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://afmcoding.com/en/"/>
+    <xhtml:link rel="alternate" hreflang="so" href="https://afmcoding.com/so/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://afmcoding.com/"/>
     <image:image><image:loc>https://afmcoding.com/assets/ahmed-farah-mohamed-afm-coding.jpg</image:loc></image:image>
     <image:image><image:loc>https://afmcoding.com/assets/gallery/afm-coding-ahmed-farah-mohamed.webp</image:loc></image:image>
     <image:image><image:loc>https://afmcoding.com/assets/gallery/ahmed-farah-mohamed-mode-academy.webp</image:loc></image:image>
@@ -13,7 +16,26 @@
     <image:image><image:loc>https://afmcoding.com/assets/gallery/ahmed-farah-mohamed-yazilim-gelistirici.webp</image:loc></image:image>
     <image:image><image:loc>https://afmcoding.com/brand/og-image.jpg</image:loc></image:image>
     <image:image><image:loc>https://afmcoding.com/brand/logo-512.png</image:loc></image:image>
+    <image:image><image:loc>https://afmcoding.com/assets/sites/martisoor-hotel.webp</image:loc></image:image>
+    <image:image><image:loc>https://afmcoding.com/assets/sites/sirac-koleji.webp</image:loc></image:image>
+    <image:image><image:loc>https://afmcoding.com/assets/sites/sark-kosesi.webp</image:loc></image:image>
     <image:image><image:loc>https://afmcoding.com/assets/hotel-app.webp</image:loc></image:image>
     <image:image><image:loc>https://afmcoding.com/assets/tscan.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://afmcoding.com/en/</loc>
+    <lastmod>2026-11-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://afmcoding.com/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://afmcoding.com/en/"/>
+    <xhtml:link rel="alternate" hreflang="so" href="https://afmcoding.com/so/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://afmcoding.com/"/>
+  </url>
+  <url>
+    <loc>https://afmcoding.com/so/</loc>
+    <lastmod>2026-11-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://afmcoding.com/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://afmcoding.com/en/"/>
+    <xhtml:link rel="alternate" hreflang="so" href="https://afmcoding.com/so/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://afmcoding.com/"/>
   </url>
 </urlset>

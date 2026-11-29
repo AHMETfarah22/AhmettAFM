@@ -18,20 +18,26 @@ The custom domain is `afmcoding.com`. To connect it, configure DNS at the provid
 
 Remove any conflicting A, AAAA, or CNAME records for `@` and `www`. DNS changes can take time to propagate. After the domain resolves to GitHub Pages, enable **Enforce HTTPS** under the repository's **Settings > Pages**.
 
-## Styles
+## Content and pages
 
-Tailwind CSS is compiled to `assets/tailwind.css` (config: `tailwind.config.js`). The deploy workflow rebuilds it on every push, so new Tailwind classes in `index.html` or `script.js` work on the live site automatically. To preview new classes locally, rebuild once:
+All text lives in `i18n.js` (Turkish, English, Somali; every language has the same keys). The pages are generated from it:
 
 ```bash
-npx tailwindcss@3.4.17 -i ./tailwind.input.css -o ./assets/tailwind.css --minify
+node build.mjs
 ```
 
-## Content
+This writes `index.html` (Turkish), `en/index.html`, `so/index.html` and `sitemap.xml`. Do not edit those files by hand; change `i18n.js` or `build.mjs` and run the build. The deploy workflow also runs it on every push.
 
-Live sites, work experience and programming languages live in `content.js`:
+The content is written into the HTML so search engines read it without running JavaScript. Each language has its own address, title, description, canonical and hreflang links. `app.js` only draws the map and handles the forms.
 
-- `AFM_SITES` — one entry per live site (name, URL, screenshot, tech, category and description in tr/en/so). Put the screenshot in `assets/sites/` (1280×800 WebP).
-- `AFM_EXPERIENCE` — newest first; `role`, `desc` and `url` are optional.
-- `AFM_LANGUAGES` — the language cards in the skills section.
+SEO texts to keep in mind when editing `i18n.js`: `title`, `desc`, `role`, the `note` under Garowe and Çanakkale, and `faq`.
 
-`showcase.js` renders them and re-renders when the language changes. The chosen language is remembered in the browser.
+Preview locally:
+
+```bash
+python -m http.server 5173
+```
+
+## 404 page
+
+`404.html` uses Tailwind CSS, compiled to `assets/tailwind.css` by the deploy workflow (config: `tailwind.config.js`).

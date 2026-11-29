@@ -1,0 +1,25 @@
+# AFM-CODING — Ahmed Farah Mohamed
+
+> Ahmed Farah Mohamed is a Somali full-stack developer who lives and works in Turkey and the founder of AFM-CODING. He builds websites, hotel management systems, portals, mobile apps and AI integrations for businesses in Garowe (Puntland, Somalia), Çanakkale, Istanbul and Kırşehir, and remotely anywhere in Turkey and Somalia. He works in Somali, Turkish and English.
+
+## Pages
+
+- [Türkçe](https://afmcoding.com/): Türkiye'de Somalili yazılımcı; Garowe ve Çanakkale için web sitesi ve yazılım
+- [English](https://afmcoding.com/en/): Somali web developer in Turkey; websites and software for Garowe and Çanakkale
+- [Soomaali](https://afmcoding.com/so/): Horumariye Soomaaliyeed oo Turkiga jooga
+
+## Work
+
+- [Martisoor Hotel](https://martisoorhotel.com/): hotel website in Garowe, Puntland, with rooms, restaurant, event spaces, gallery and booking
+- [18 Mart Sıraç Koleji](https://18martsirackoleji.k12.tr/): school website and admin panel
+- [Şark Köşesi](https://sarkkosesi.online/): online ordering site for a restaurant in Kırşehir
+- [Mode Academy](https://modeacademy.tr/): portal he develops as a software developer and management mentor
+- TScan: AI-powered study app built with Flutter
+- Guesthouse and hotel management system built with C# and .NET
+
+## Contact
+
+- Turkey: +90 541 626 4074 (phone and WhatsApp)
+- Somalia: +252 90 755 4481
+- GitHub: https://github.com/AHMETfarah22
+- Instagram: https://www.instagram.com/ahmett_kr12/
