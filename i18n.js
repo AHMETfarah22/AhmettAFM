@@ -35,7 +35,7 @@ const I18N = {
     shot: 'ekran görüntüsü',
     portrait: 'Ahmed Farah Mohamed',
     facts: [['Deneyim', '3+ yıl'], ['Eğitim', 'Bilgisayar Bilimleri'], ['Konum', 'Somali / Türkiye'], ['Diller', 'Somalice, Türkçe, İngilizce']],
-    skills: { title: 'Uzmanlık', desc: 'Full-stack geliştirme, sistem mimarisi ve bulut, UI/UX, yapay zekâ entegrasyonu. Python, C#, C++, PHP, Dart, JavaScript ve Go.' },
+    skills: { title: 'Uzmanlık', desc: 'Full-stack geliştirme, sistem mimarisi ve bulut, UI/UX, yapay zekâ entegrasyonu.' },
     faq: {
       title: 'Sık sorulanlar',
       items: [
@@ -93,7 +93,7 @@ const I18N = {
     shot: 'screenshot',
     portrait: 'Ahmed Farah Mohamed',
     facts: [['Experience', '3+ years'], ['Education', 'Computer Science'], ['Location', 'Somalia / Turkey'], ['Languages', 'Somali, Turkish, English']],
-    skills: { title: 'Expertise', desc: 'Full-stack development, system architecture and cloud, UI/UX, AI integration. Python, C#, C++, PHP, Dart, JavaScript and Go.' },
+    skills: { title: 'Expertise', desc: 'Full-stack development, system architecture and cloud, UI/UX, AI integration.' },
     faq: {
       title: 'Common questions',
       items: [
@@ -151,7 +151,7 @@ const I18N = {
     shot: 'sawirka shaashadda',
     portrait: 'Ahmed Farah Mohamed',
     facts: [['Khibradda', '3+ sano'], ['Waxbarashada', 'Sayniska Kombuyuutarka'], ['Goobta', 'Soomaaliya / Turkiga'], ['Luqadaha', 'Soomaali, Turki, Ingiriis']],
-    skills: { title: 'Xirfadaha', desc: 'Horumarinta Full-Stack, dhismaha nidaamka iyo Cloud, UI/UX iyo AI. Python, C#, C++, PHP, Dart, JavaScript iyo Go.' },
+    skills: { title: 'Xirfadaha', desc: 'Horumarinta Full-Stack, dhismaha nidaamka iyo Cloud, UI/UX iyo AI.' },
     faq: {
       title: "Su'aalaha badanaa la is weydiiyo",
       items: [

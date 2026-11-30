@@ -40,6 +40,9 @@ const COORD = {
 const PHONE_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>';
 const INSTAGRAM_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/></g><circle cx="17.3" cy="6.7" r="1.2" fill="currentColor"/></svg>';
 const GITHUB_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 .5A11.5 11.5 0 0 0 8.36 22.9c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.38-5.26 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z"/></svg>';
+const OPEN_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 16 16 8M9 8h7v7"/></svg>';
+const CAP_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 9.5 12 5l9.5 4.5L12 14z"/><path d="M6.5 11.8V16c1.5 1.4 3.4 2 5.5 2s4-.6 5.5-2v-4.2M21.5 9.5V15"/></svg>';
+const STACK = ['Python', 'C#', 'C++', 'PHP', 'Dart', 'JavaScript', 'Go', 'Flutter', '.NET'];
 
 function body(lang) {
   const x = I18N[lang];
@@ -50,7 +53,7 @@ function body(lang) {
         <div class="shot"><img src="${ASSETS}${s.img}" alt="${esc(`${c.title} ${x.shot}`)}" loading="lazy" decoding="async" width="1280" height="800"></div>
         <div class="card-body">
           <p class="tag">${esc(c.tag)}</p><h3>${esc(c.title)}</h3><p class="desc">${esc(c.desc)}</p>
-          <a class="go" href="${s.url}" target="_blank" rel="noopener">${esc(s.code ? x.code : s.link)}</a>
+          <a class="go" href="${s.url}" target="_blank" rel="noopener"><span>${esc(s.code ? x.code : s.link)}</span>${OPEN_ICON}</a>
         </div>
       </article>`;
   };
@@ -61,7 +64,7 @@ function body(lang) {
         </div>
         <div class="card-body">
           <p class="tag">${esc(x.cards.tscan.tag)}</p><h3>${esc(x.cards.tscan.title)}</h3><p class="desc">${esc(x.cards.tscan.desc)}</p>
-          <a class="go" href="https://github.com/AHMETfarah22/qr_cd" target="_blank" rel="noopener">${esc(x.code)}</a>
+          <a class="go" href="https://github.com/AHMETfarah22/qr_cd" target="_blank" rel="noopener"><span>${esc(x.code)}</span>${OPEN_ICON}</a>
         </div>
       </article>`;
   const stop = (key, cards, wide) => {
@@ -98,7 +101,7 @@ function body(lang) {
   ${stop('garowe', card('martisoor'))}
   ${stop('road', [tscan, card('hotel'), card('faro'), card('sirac'), card('marifet')].join('\n      '), true)}
   ${stop('kirsehir', card('sark'))}
-  ${stop('canakkale', `<article class="card rv"><div class="card-body"><p class="tag">${esc(i.tag)}</p><h3>${esc(i.title)}</h3><p class="desc">${esc(i.desc)}</p></div></article>`)}
+  ${stop('canakkale', `<article class="card plain rv"><span class="badge">${CAP_ICON}</span><div class="card-body"><p class="tag">${esc(i.tag)}</p><h3>${esc(i.title)}</h3><p class="desc">${esc(i.desc)}</p></div></article>`)}
   ${stop('istanbul', card('mode'))}
   <section class="stop final right" data-stop="today" data-place="${esc(x.today.place)}" id="iletisim">
     <div class="panel">
@@ -111,7 +114,7 @@ function body(lang) {
             <dl class="facts">${x.facts.map(([a, b]) => `<div><dt>${esc(a)}</dt><dd>${esc(b)}</dd></div>`).join('')}</dl>
           </div>
         </article>
-        <article class="card rv"><div class="card-body"><h3>${esc(x.skills.title)}</h3><p class="desc">${esc(x.skills.desc)}</p></div></article>
+        <article class="card rv"><div class="card-body"><h3>${esc(x.skills.title)}</h3><p class="desc">${esc(x.skills.desc)}</p><ul class="stack">${STACK.map((s) => `<li>${s}</li>`).join('')}</ul></div></article>
         <article class="card faq-card rv" id="sss">
           <div class="card-body">
             <h3>${esc(x.faq.title)}</h3>

@@ -387,3 +387,55 @@ h1 {
   .faq summary { font-size: 17px; }
   .faq p { padding-right: 0; }
 }
+
+/* Kartlar: katmanlı gölge, rozet etiket, kartın tamamı tıklanır */
+.card {
+  position: relative;
+  background: linear-gradient(180deg, #FFFFFF, #F3F7FC);
+  border-color: rgba(255, 255, 255, .95);
+  border-radius: 24px;
+  box-shadow: 0 1px 2px rgba(9, 30, 66, .1), 0 10px 24px rgba(9, 30, 66, .14), 0 30px 64px rgba(9, 30, 66, .2);
+}
+.card:hover { box-shadow: 0 2px 4px rgba(9, 30, 66, .1), 0 16px 32px rgba(9, 30, 66, .18), 0 40px 80px rgba(9, 30, 66, .28); }
+.shot, .phones { position: relative; border-radius: 17px; }
+.shot::after { content: ""; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 1px rgba(16, 35, 60, .1); pointer-events: none; }
+.stop:not(.final) .card:not(.tscan) { display: flex; flex-direction: column; }
+.stop:not(.final) .card:not(.tscan) .card-body { flex: 1; display: flex; flex-direction: column; }
+.tag {
+  align-self: flex-start; display: inline-flex; align-items: center;
+  min-height: 26px; padding: 0 10px; border-radius: 999px;
+  background: rgba(42, 111, 201, .1); color: #1F5BAA; font-size: 13px;
+}
+.card h3 { margin-top: 8px; }
+.go {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  margin-top: auto; padding: 12px 0 0; border-top: 1px solid rgba(16, 35, 60, .1);
+  color: var(--ink); text-decoration: none;
+}
+.card p.desc:has(+ .go) { margin-bottom: 14px; }
+.go span { min-width: 0; }
+.go svg {
+  flex: none; width: 36px; height: 36px; padding: 9px; border-radius: 50%;
+  background: rgba(42, 111, 201, .1); color: var(--blue);
+  transition: background .25s, color .25s, transform .3s cubic-bezier(.2, .85, .2, 1);
+}
+.go::after { content: ""; position: absolute; inset: 0; border-radius: inherit; }
+.card:hover .go svg, .go:focus-visible svg { background: var(--blue); color: var(--white); transform: translate(2px, -2px); }
+.go:focus-visible { outline: none; }
+.go:focus-visible::after { outline: 3px solid var(--blue); outline-offset: -3px; }
+
+/* Staj kartı: simgeli, yatay */
+.stop:not(.final) .card.plain:not(.tscan) { flex-direction: row; align-items: center; padding-left: 18px; }
+.badge { flex: none; width: 54px; height: 54px; display: grid; place-items: center; border-radius: 16px; background: rgba(200, 16, 28, .09); color: var(--red); }
+.badge svg { width: 28px; height: 28px; }
+.plain .card-body { padding: 16px 18px 18px 14px; }
+
+/* Bugün bölümü: form içeren kartlar yerinde durur, diller rozet olarak */
+.final .card { border-radius: 28px; border-color: rgba(255, 255, 255, .42); }
+.final .card:hover { translate: none; }
+.stack { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+.stack li {
+  display: inline-flex; align-items: center; min-height: 32px; padding: 0 12px; border-radius: 999px;
+  background: rgba(255, 255, 255, .16); border: 1px solid rgba(255, 255, 255, .35);
+  font-size: 14px; font-weight: 600;
+}
