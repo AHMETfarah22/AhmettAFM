@@ -347,7 +347,7 @@ ${LANGS.filter((l) => l !== lang).map((l) => `<meta property="og:locale:alternat
 ${sub ? '' : '<canvas id="map" aria-hidden="true"></canvas>'}
 
 <header class="bar">
-  <a class="logo" href="${sub ? PATHS[lang] : '#top'}">Ahmed Farah Mohamed</a>
+  <a class="logo" href="${sub ? PATHS[lang] : '#top'}" aria-label="AFM, Ahmed Farah Mohamed">AFM</a>
 ${sub ? `  <nav class="route-nav sub-nav" aria-label="${esc(SUB.about[lang].h1)}">${subNav(lang, sub)}</nav>` : `  <nav class="route-nav" id="route-nav" aria-label="${esc(lang === 'tr' ? 'Rota' : lang === 'en' ? 'Route' : 'Waddada')}">${[...STOPS, 'today'].map((k) => `<button type="button" data-go="${k}">${esc(x[k].place)}</button>`).join('')}</nav>
   <p class="here" id="here" aria-live="polite"></p>`}
   <nav class="lang" id="lang" aria-label="Dil, Language, Luqad" style="--at:${LANGS.indexOf(lang)}">

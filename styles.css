@@ -38,7 +38,7 @@ button { background: none; border: 0; padding: 0; cursor: pointer; }
   backdrop-filter: blur(18px) saturate(1.4);
   box-shadow: 0 10px 30px rgba(9, 30, 66, .14);
 }
-.logo { flex: none; font-size: 18px; white-space: nowrap; font-weight: 700; letter-spacing: -.03em; text-decoration: none; }
+.logo { flex: none; font-size: 22px; font-weight: 700; letter-spacing: -.03em; text-decoration: none; }
 .route-nav { display: flex; gap: 2px; margin-left: 10px; flex: 1; }
 .route-nav button {
   padding: 8px 12px; border-radius: 11px;
@@ -232,7 +232,7 @@ h1 {
 .anim .rv { transition: opacity .7s ease calc(var(--d, 0) * 80ms), transform .9s cubic-bezier(.2, .85, .2, 1) calc(var(--d, 0) * 80ms), translate .3s cubic-bezier(.2, .85, .2, 1), box-shadow .3s; }
 .anim .rv:not(.in) { opacity: 0; transform: translateY(46px); }
 
-@media (max-width: 1139px) {
+@media (max-width: 999px) {
   .route-nav, .bar-cta { display: none; }
   .here { display: block; }
   .bar { padding-left: 14px; }
