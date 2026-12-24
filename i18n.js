@@ -1,7 +1,7 @@
 // Sitedeki tüm metinler. Her dilde aynı anahtarlar bulunmalı.
 const I18N = {
   tr: {
-    title: "Türkiye'de Somalili Yazılımcı | Garowe, Çanakkale | AFM-CODING",
+    title: "Ahmed Farah Mohamed | Türkiye'de Somalili Yazılımcı, DIG Kurucusu",
     desc: "Ahmed Farah Mohamed, Türkiye'de Somalili full-stack geliştirici, DIG Yazılım ve AFM-CODING kurucusu. Garowe, Çanakkale ve İstanbul'a web sitesi ve otel sistemi.",
     skip: 'İçeriğe geç',
     tagline: "Somali'den Türkiye'ye uzanan bir yazılım rotası.",
@@ -48,7 +48,7 @@ const I18N = {
       ],
     },
     firm: 'Firmam: DIG Yazılım',
-    dig: { tag: 'Kurucusu olduğum firma', title: 'DIG Yazılım', desc: 'Otel, okul ve restoranlara web sitesi, yönetim sistemi ve mobil uygulama kuruyoruz. DIG; Data, Intelligence ve Games demek.', link: 'dıg.com' },
+    dig: { tag: 'Kurucusu olduğum firma', title: 'DIG Yazılım', desc: 'Otel, okul ve restoranlara web sitesi, yönetim sistemi ve mobil uygulama kuruyoruz. DIG; Data, Intelligence ve Games demek. Diğer markam AFM-CODING.', link: 'dıg.com' },
     areas: "Garowe, Çanakkale, İstanbul ve Kırşehir'deki işletmelerle çalışıyorum. Türkiye ve Somali'nin her yerine uzaktan hizmet veriyorum.",
     contactTitle: 'Bir sonraki durak senin projen',
     contactDesc: 'Yeni bir yazılım fikrin, otel platformun, kurmak istediğin portal veya yapay zekâ projen için bana yaz.',
@@ -62,7 +62,7 @@ const I18N = {
     },
   },
   en: {
-    title: 'Somali Web Developer in Turkey | Garowe & Çanakkale | AFM-CODING',
+    title: 'Ahmed Farah Mohamed | Somali Developer in Turkey, Founder of DIG',
     desc: 'Ahmed Farah Mohamed, a Somali full-stack developer in Turkey, founder of DIG Software and AFM-CODING. Websites and hotel systems for Garowe, Çanakkale and Istanbul.',
     skip: 'Skip to content',
     tagline: 'A software route from Somalia to Turkey.',
@@ -109,7 +109,7 @@ const I18N = {
       ],
     },
     firm: 'My company: DIG Software',
-    dig: { tag: 'The company I founded', title: 'DIG Software', desc: 'We build websites, management systems and mobile apps for hotels, schools and restaurants. DIG stands for Data, Intelligence and Games.', link: 'dıg.com' },
+    dig: { tag: 'The company I founded', title: 'DIG Software', desc: 'We build websites, management systems and mobile apps for hotels, schools and restaurants. DIG stands for Data, Intelligence and Games. My other brand is AFM-CODING.', link: 'dıg.com' },
     areas: 'I work with businesses in Garowe, Çanakkale, Istanbul and Kırşehir, and remotely anywhere in Turkey and Somalia.',
     contactTitle: 'The next stop is your project',
     contactDesc: 'Reach out about your software idea, hotel platform, a portal you want to build or AI project.',
@@ -123,7 +123,7 @@ const I18N = {
     },
   },
   so: {
-    title: 'Horumariye Soomaaliyeed oo Turkiga jooga | Garowe | AFM-CODING',
+    title: 'Ahmed Farah Mohamed | Horumariye Soomaaliyeed, Aasaasaha DIG',
     desc: 'Ahmed Farah Mohamed, horumariye Full-Stack oo Soomaaliyeed, Turkiga jooga, aasaasaha DIG Software iyo AFM-CODING. Websaydhyo iyo nidaamyo huteel: Garowe iyo Turkiga.',
     skip: 'U gudub qoraalka',
     tagline: 'Waddo software oo ka bilaabata Soomaaliya ilaa Turkiga.',
@@ -170,7 +170,7 @@ const I18N = {
       ],
     },
     firm: 'Shirkaddayda: DIG Software',
-    dig: { tag: 'Shirkadda aan aasaasay', title: 'DIG Software', desc: 'Huteelada, dugsiyada iyo makhaayadaha waxaan u dhisnaa websaydhyo, nidaamyo maamul iyo barnaamijyo mobil. DIG waa Data, Intelligence iyo Games.', link: 'dıg.com' },
+    dig: { tag: 'Shirkadda aan aasaasay', title: 'DIG Software', desc: 'Huteelada, dugsiyada iyo makhaayadaha waxaan u dhisnaa websaydhyo, nidaamyo maamul iyo barnaamijyo mobil. DIG waa Data, Intelligence iyo Games. Astaantayda kale waa AFM-CODING.', link: 'dıg.com' },
     areas: 'Waxaan la shaqeeyaa ganacsiyada Garowe, Çanakkale, Istanbul iyo Kırşehir, iyo meel kasta oo Turkiga iyo Soomaaliya ah, anigoo fogaan ka shaqeynaya.',
     contactTitle: 'Joogsiga xiga waa mashruucaaga',
     contactDesc: 'Iila soo xiriir fikradaada softwear-ka, nidaamka huteelka, portal aad rabto in la dhiso ama mashruucaaga AI-da.',

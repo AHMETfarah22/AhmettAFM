@@ -51,20 +51,22 @@ const STACK = ['Python', 'C#', 'C++', 'PHP', 'Dart', 'JavaScript', 'Go', 'Flutte
 // DIG logosu: I harfi matkap gibi yere iner (hareketi styles.css içinde)
 const DIG_LOGO = '<svg class="dig-logo" viewBox="0 0 267 134" role="img" aria-label="DIG"><path fill="#F4F1EA" fill-rule="evenodd" d="M0 0H52A50 50 0 0 1 52 100H0ZM29 27V73H50A23 23 0 0 0 50 27ZM267 0H213A50 50 0 0 0 213 100H267V43H217V66H239V73H215A23 23 0 0 1 215 27H251Z"/><g class="dig-i"><path fill="#C9C5BB" d="M118 0H132.500V134L118 112Z"/><path fill="#96938B" d="M132.500 0H147V112L132.500 134Z"/></g></svg>';
 
-function body(lang) {
+function projectCard(lang, id, cls = '') {
   const x = I18N[lang];
-  const card = (id) => {
     const s = SITES[id];
     const c = x.cards[id];
-    return `<article class="card rv">
+    return `<article class="card${cls}">
         <div class="shot"><img src="${ASSETS}${s.img}" alt="${esc(`${c.title} ${x.shot}`)}" loading="lazy" decoding="async" width="1280" height="800"></div>
         <div class="card-body">
           <p class="tag">${esc(c.tag)}</p><h3>${esc(c.title)}</h3><p class="desc">${esc(c.desc)}</p>
           <a class="go" href="${s.url}" target="_blank" rel="noopener"><span>${esc(s.code ? x.code : s.link)}</span>${OPEN_ICON}</a>
         </div>
       </article>`;
-  };
-  const tscan = `<article class="card tscan rv">
+  }
+
+function tscanCard(lang, cls = '') {
+  const x = I18N[lang];
+  return `<article class="card tscan${cls}">
         <div class="phones">
           <img src="${ASSETS}tscan/focus.jpg" alt="TScan Focus Timer" loading="lazy" decoding="async" width="782" height="1600">
           <img src="${ASSETS}tscan/quest.jpg" alt="TScan AI Quest" loading="lazy" decoding="async" width="785" height="1600">
@@ -74,6 +76,70 @@ function body(lang) {
           <a class="go" href="https://github.com/AHMETfarah22/qr_cd" target="_blank" rel="noopener"><span>${esc(x.code)}</span>${OPEN_ICON}</a>
         </div>
       </article>`;
+}
+
+// Alt sayfalar: Google sonucun altında ayrı bağlantı olarak gösterebilsin diye her birinin kendi adresi var
+const SUB = {
+  about: {
+    path: { tr: 'hakkimda', en: 'about', so: 'igu-saabsan' },
+    tr: { name: 'Hakkımda', title: 'Ahmed Farah Mohamed Kimdir? | DIG Yazılım ve AFM-CODING Kurucusu', desc: "Ahmed Farah Mohamed, Türkiye'de yaşayan Somalili full-stack geliştirici. DIG Yazılım ve AFM-CODING'in kurucusu, Mode Academy'de yazılım geliştirici.", h1: 'Ahmed Farah Mohamed', lede: "Türkiye'de yaşayan Somalili bir full-stack geliştiriciyim. DIG Yazılım'ı ve AFM-CODING'i kurdum. Mode Academy'de yazılım geliştirici ve yönetim mentörüyüm.", firms: 'Kurduğum iki marka', afm: 'Kurucusu olduğum yazılım markası. Bu site ve kişisel işlerim bu adla yayında.' },
+    en: { name: 'About', title: 'Who Is Ahmed Farah Mohamed? | Founder of DIG and AFM-CODING', desc: 'Ahmed Farah Mohamed is a Somali full-stack developer living in Turkey. Founder of DIG Software and AFM-CODING, software developer at Mode Academy.', h1: 'Ahmed Farah Mohamed', lede: "I'm a Somali full-stack developer living in Turkey. I founded DIG Software and AFM-CODING, and I'm a software developer and management mentor at Mode Academy.", firms: 'The two brands I founded', afm: 'The software brand I founded. This site and my personal work are published under this name.' },
+    so: { name: 'Igu saabsan', title: 'Waa kuma Ahmed Farah Mohamed? | Aasaasaha DIG iyo AFM-CODING', desc: 'Ahmed Farah Mohamed waa horumariye Full-Stack oo Soomaaliyeed, Turkiga ku nool. Aasaasaha DIG Software iyo AFM-CODING.', h1: 'Ahmed Farah Mohamed', lede: 'Waxaan ahay horumariye Full-Stack oo Soomaaliyeed, Turkiga ku nool. Waxaan aasaasay DIG Software iyo AFM-CODING. Mode Academy waxaan ka ahay horumariye software iyo lataliye maamul.', firms: 'Labada astaan ee aan aasaasay', afm: 'Astaanta software-ka ee aan aasaasay. Boggan iyo shaqooyinkayga gaarka ah magacan ayay ku baxaan.' },
+  },
+  projects: {
+    path: { tr: 'projeler', en: 'projects', so: 'mashaariic' },
+    tr: { name: 'Projeler', title: 'Projeler | Ahmed Farah Mohamed', desc: 'Ahmed Farah Mohamed’in yaptığı işler: Martisoor Hotel, 18 Mart Sıraç Koleji, Şark Köşesi, TScan, otel yönetim sistemi ve Mode Academy portalı.', h1: 'Projeler', lede: 'Otel, okul, restoran ve mobil uygulama. Karta dokununca site ya da kodlar açılır.' },
+    en: { name: 'Projects', title: 'Projects | Ahmed Farah Mohamed', desc: 'Work by Ahmed Farah Mohamed: Martisoor Hotel, 18 Mart Sıraç Koleji, Şark Köşesi, TScan, a hotel management system and the Mode Academy portal.', h1: 'Projects', lede: 'Hotels, schools, restaurants and mobile apps. Tap a card to open the site or the code.' },
+    so: { name: 'Mashaariic', title: 'Mashaariicda | Ahmed Farah Mohamed', desc: 'Shaqooyinka Ahmed Farah Mohamed: Martisoor Hotel, 18 Mart Sıraç Koleji, Şark Köşesi, TScan, nidaamka maamulka huteelka iyo Mode Academy.', h1: 'Mashaariicda', lede: 'Huteelo, dugsiyo, makhaayado iyo barnaamijyo mobil. Taabo kaarka si aad u furto bogga ama koodhka.' },
+  },
+  contact: {
+    path: { tr: 'iletisim', en: 'contact', so: 'xiriir' },
+    tr: { name: 'İletişim', title: 'İletişim | Ahmed Farah Mohamed', desc: 'Ahmed Farah Mohamed’e ulaşın: Türkiye +90 541 626 4074, Somali +252 90 755 4481, WhatsApp, Instagram ve GitHub. Türkçe, İngilizce, Somalice.', h1: 'İletişim', lede: 'Türkçe, İngilizce ya da Somalice yazabilirsin. En hızlı cevap WhatsApp’tan gelir.', form: 'Ücretsiz örnek site iste' },
+    en: { name: 'Contact', title: 'Contact | Ahmed Farah Mohamed', desc: 'Reach Ahmed Farah Mohamed: Turkey +90 541 626 4074, Somalia +252 90 755 4481, WhatsApp, Instagram and GitHub. English, Turkish or Somali.', h1: 'Contact', lede: 'Write in English, Turkish or Somali. WhatsApp gets the fastest reply.', form: 'Get a free sample website' },
+    so: { name: 'Xiriir', title: 'Xiriir | Ahmed Farah Mohamed', desc: 'La xiriir Ahmed Farah Mohamed: Soomaaliya +252 90 755 4481, Turkiga +90 541 626 4074, WhatsApp, Instagram iyo GitHub.', h1: 'La xiriir', lede: 'Ku qor af Soomaali, Turki ama Ingiriis. Jawaabta ugu dhaqsaha badan waa WhatsApp.', form: 'Codso tusaale website bilaash ah' },
+  },
+};
+const subPath = (key, lang) => `${PATHS[lang]}${SUB[key].path[lang]}/`;
+const subNav = (lang, now) => Object.keys(SUB).map((k) => `<a href="${subPath(k, lang)}"${k === now ? ' aria-current="page"' : ''}>${esc(SUB[k][lang].name)}</a>`).join('');
+const digCard = (lang, cls = '') => {
+  const x = I18N[lang];
+  return `<article class="card dig-card${cls}">
+          <div class="dig-mark">${DIG_LOGO}</div>
+          <div class="card-body">
+            <p class="tag">${esc(x.dig.tag)}</p><h3>${esc(x.dig.title)}</h3><p class="desc">${esc(x.dig.desc)}</p>
+            <a class="go" href="${DIG_URL}${lang === 'tr' ? '' : `${lang}/`}" target="_blank" rel="noopener"><span>${esc(x.dig.link)}</span>${OPEN_ICON}</a>
+          </div>
+        </article>`;
+};
+const contactLinks = (lang) => `<ul class="links icon-links">
+              <li><a href="tel:+905416264074">${PHONE_ICON}<span>+90 541 626 4074</span></a></li>
+              <li><a href="tel:+252907554481">${PHONE_ICON}<span>+252 90 755 4481</span></a></li>
+              <li><a href="${DIG_URL}${lang === 'tr' ? '' : `${lang}/`}" target="_blank" rel="noopener">${DIG_ICON}<span>${esc(I18N[lang].firm)}</span></a></li>
+              <li><a href="https://www.instagram.com/ahmett_kr12/" target="_blank" rel="noopener">${INSTAGRAM_ICON}<span>Instagram</span></a></li>
+              <li><a href="https://github.com/AHMETfarah22" target="_blank" rel="noopener">${GITHUB_ICON}<span>GitHub</span></a></li>
+            </ul>`;
+
+function subBody(key, lang) {
+  const x = I18N[lang];
+  const s = SUB[key][lang];
+  if (key === 'about') return `<section class="sub-head me-head"><div><h1>${esc(s.h1)}</h1><p>${esc(s.lede)}</p></div>
+    <img src="${ASSETS}ahmed-farah-mohamed-afm-coding.jpg" alt="${esc(x.portrait)}" width="896" height="1195" fetchpriority="high"></section>
+  <section><dl class="facts">${x.facts.map(([a, b]) => `<div><dt>${esc(a)}</dt><dd>${esc(b)}</dd></div>`).join('')}</dl></section>
+  <section class="final"><h2>${esc(s.firms)}</h2>${digCard(lang)}
+    <article class="card afm-card"><div class="card-body"><h3>AFM-CODING</h3><p class="desc">${esc(s.afm)}</p><a class="go" href="${PATHS[lang]}"><span>afmcoding.com</span>${OPEN_ICON}</a></div></article></section>
+  <section><h2>${esc(x.skills.title)}</h2><p>${esc(x.skills.desc)}</p><ul class="stack">${STACK.map((t) => `<li>${t}</li>`).join('')}</ul></section>`;
+  if (key === 'projects') return `<section class="sub-head"><h1>${esc(s.h1)}</h1><p>${esc(s.lede)}</p></section>
+  <section class="cards bento">${tscanCard(lang)}
+      ${['martisoor', 'sirac', 'sark', 'mode', 'hotel', 'faro', 'marifet'].map((id) => projectCard(lang, id)).join('\n      ')}</section>`;
+  return `<section class="sub-head"><h1>${esc(s.h1)}</h1><p>${esc(s.lede)}</p>
+    <div class="sub-act"><a class="bar-cta" href="https://wa.me/905416264074" target="_blank" rel="noopener">${esc(x.whatsapp)}</a><a class="sub-form" href="${PATHS[lang]}#lead">${esc(s.form)}</a></div></section>
+  <section>${contactLinks(lang)}<p class="sub-areas">${esc(x.areas)}</p></section>`;
+}
+
+function body(lang) {
+  const x = I18N[lang];
+  const card = (id) => projectCard(lang, id, ' rv');
+  const tscan = tscanCard(lang, ' rv');
   const stop = (key, cards, wide) => {
     const s = x[key];
     const n = STOPS.indexOf(key);
@@ -122,13 +188,7 @@ function body(lang) {
           </div>
         </article>
         <article class="card rv"><div class="card-body"><h3>${esc(x.skills.title)}</h3><p class="desc">${esc(x.skills.desc)}</p><ul class="stack">${STACK.map((s) => `<li>${s}</li>`).join('')}</ul></div></article>
-        <article class="card dig-card rv">
-          <div class="dig-mark">${DIG_LOGO}</div>
-          <div class="card-body">
-            <p class="tag">${esc(x.dig.tag)}</p><h3>${esc(x.dig.title)}</h3><p class="desc">${esc(x.dig.desc)}</p>
-            <a class="go" href="${DIG_URL}${lang === 'tr' ? '' : `${lang}/`}" target="_blank" rel="noopener"><span>${esc(x.dig.link)}</span>${OPEN_ICON}</a>
-          </div>
-        </article>
+        ${digCard(lang, ' rv')}
         <article class="card faq-card rv" id="sss">
           <div class="card-body">
             <h3>${esc(x.faq.title)}</h3>
@@ -154,27 +214,23 @@ function body(lang) {
               <button class="wa lead-send" type="submit">${esc(L.send)}</button>
               <div class="lead-status" id="lead-status" role="status" aria-live="polite"></div>
             </form>
-            <ul class="links icon-links">
-              <li><a href="tel:+905416264074">${PHONE_ICON}<span>+90 541 626 4074</span></a></li>
-              <li><a href="tel:+252907554481">${PHONE_ICON}<span>+252 90 755 4481</span></a></li>
-              <li><a href="${DIG_URL}${lang === 'tr' ? '' : `${lang}/`}" target="_blank" rel="noopener">${DIG_ICON}<span>${esc(x.firm)}</span></a></li>
-              <li><a href="https://www.instagram.com/ahmett_kr12/" target="_blank" rel="noopener">${INSTAGRAM_ICON}<span>Instagram</span></a></li>
-              <li><a href="https://github.com/AHMETfarah22" target="_blank" rel="noopener">${GITHUB_ICON}<span>GitHub</span></a></li>
-            </ul>
+            ${contactLinks(lang)}
           </div>
         </article>
       </div>
       <footer class="fine">
         <p>${esc(x.areas)}</p>
-        <p>© 2026 Ahmed Farah Mohamed, AFM-CODING</p>
+        <nav class="sub-nav" aria-label="${esc(SUB.about[lang].h1)}">${subNav(lang)}</nav>
+        <p>© 2026 Ahmed Farah Mohamed, DIG Yazılım, AFM-CODING</p>
       </footer>
     </div>
   </section>`;
 }
 
-function schema(lang) {
+function schema(lang, sub) {
   const x = I18N[lang];
-  const url = ORIGIN + PATHS[lang];
+  const pg = sub ? SUB[sub][lang] : x;
+  const url = ORIGIN + (sub ? subPath(sub, lang) : PATHS[lang]);
   const image = (file, width, height, caption) => ({ '@type': 'ImageObject', url: `${ORIGIN}/assets/${file}`, width, height, caption });
   const place = (name, country) => ({ '@type': 'City', name, containedInPlace: { '@type': 'Country', name: country } });
   const areas = [
@@ -185,14 +241,14 @@ function schema(lang) {
     '@context': 'https://schema.org',
     '@graph': [
       {
-        '@type': 'WebSite', '@id': `${ORIGIN}/#website`, url: `${ORIGIN}/`, name: 'AFM-CODING',
-        alternateName: ['AFM Coding', 'AFMCODING', 'afmcoding.com'], inLanguage: LANGS,
-        publisher: { '@id': `${ORIGIN}/#org` },
+        '@type': 'WebSite', '@id': `${ORIGIN}/#website`, url: `${ORIGIN}/`, name: 'Ahmed Farah Mohamed',
+        alternateName: ['AFM-CODING', 'AFM Coding', 'afmcoding.com'], inLanguage: LANGS,
+        publisher: { '@id': `${ORIGIN}/#person` },
       },
       {
-        '@type': 'ProfilePage', '@id': `${url}#webpage`, url, name: x.title, description: x.desc, inLanguage: lang,
+        '@type': { projects: 'CollectionPage', contact: 'ContactPage' }[sub] || 'ProfilePage', '@id': `${url}#webpage`, url, name: pg.title, description: pg.desc, inLanguage: lang,
         dateModified: TODAY,
-        isPartOf: { '@id': `${ORIGIN}/#website` }, mainEntity: { '@id': `${ORIGIN}/#person` },
+        isPartOf: { '@id': `${ORIGIN}/#website` }, [sub === 'projects' || sub === 'contact' ? 'about' : 'mainEntity']: { '@id': `${ORIGIN}/#person` },
         primaryImageOfPage: { '@type': 'ImageObject', url: `${ORIGIN}/brand/og-image.jpg`, width: 1200, height: 630 },
       },
       {
@@ -209,6 +265,11 @@ function schema(lang) {
         sameAs: ['https://github.com/AFM-Coding'],
       },
       {
+        '@type': 'Organization', '@id': `${DIG_URL}#org`, name: 'DIG Yazılım', alternateName: ['DIG', 'DIG Software'], url: DIG_URL,
+        logo: `${DIG_URL}assets/logo-512.png`, description: x.dig.desc, founder: { '@id': `${ORIGIN}/#person` },
+        sameAs: ['https://www.instagram.com/dig.yazilim/'],
+      },
+      {
         '@type': 'Person', '@id': `${ORIGIN}/#person`, name: 'Ahmed Farah Mohamed', alternateName: ['AFM', 'Ahmet Farah Mohamed'],
         url: `${ORIGIN}/`, description: x.desc,
         image: [
@@ -218,25 +279,27 @@ function schema(lang) {
           image('gallery/ahmed-farah-mohamed-kod-yazarken.webp', 900, 1200, 'Ahmed Farah Mohamed'),
           image('gallery/ahmed-farah-mohamed-yazilim-gelistirici.webp', 900, 1200, 'Ahmed Farah Mohamed'),
         ],
-        jobTitle: 'Full-Stack Developer & Founder',
+        jobTitle: 'Full-Stack Developer, Founder of DIG Yazılım and AFM-CODING',
         nationality: { '@type': 'Country', name: 'Somalia' },
         knowsLanguage: ['so', 'tr', 'en'],
-        worksFor: [{ '@id': `${ORIGIN}/#org` }, { '@type': 'Organization', '@id': `${DIG_URL}#org`, name: 'DIG Yazılım', url: DIG_URL, founder: { '@id': `${ORIGIN}/#person` } }, { '@type': 'Organization', name: 'Mode Academy', url: 'https://modeacademy.tr/' }],
+        worksFor: [{ '@id': `${ORIGIN}/#org` }, { '@id': `${DIG_URL}#org` }, { '@type': 'Organization', name: 'Mode Academy', url: 'https://modeacademy.tr/' }],
         knowsAbout: ['Full-Stack Development', 'Web Design', 'Software Architecture', 'UI/UX Design', 'AI Integration', 'Hotel Management Systems', 'Flutter'],
         sameAs: ['https://github.com/AHMETfarah22', 'https://www.instagram.com/ahmett_kr12/'],
       },
-      {
+      ...(sub ? [{ '@type': 'BreadcrumbList', itemListElement: [['Ahmed Farah Mohamed', ORIGIN + PATHS[lang]], [pg.name, url]].map(([name, item], i) => ({ '@type': 'ListItem', position: i + 1, name, item })) }] : [{
         '@type': 'FAQPage', '@id': `${url}#faq`, inLanguage: lang,
         mainEntity: x.faq.items.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })),
-      },
+      }]),
     ],
   };
 }
 
-function page(lang) {
+function page(lang, sub) {
   const x = I18N[lang];
-  const url = ORIGIN + PATHS[lang];
-  const alternates = [...LANGS.map((l) => [l, ORIGIN + PATHS[l]]), ['x-default', `${ORIGIN}/`]]
+  const pg = sub ? SUB[sub][lang] : x;
+  const to = (l) => (sub ? subPath(sub, l) : PATHS[l]);
+  const url = ORIGIN + to(lang);
+  const alternates = [...LANGS.map((l) => [l, ORIGIN + to(l)]), ['x-default', ORIGIN + to('tr')]]
     .map(([l, href]) => `<link rel="alternate" hreflang="${l}" href="${href}">`).join('\n');
   return `<!doctype html>
 <!-- Bu dosya build.mjs tarafından üretilir. Metni i18n.js içinde değiştirin, sonra "node build.mjs" çalıştırın. -->
@@ -244,30 +307,30 @@ function page(lang) {
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>${esc(x.title)}</title>
-<meta name="description" content="${esc(x.desc)}">
+<title>${esc(pg.title)}</title>
+<meta name="description" content="${esc(pg.desc)}">
 <meta name="author" content="Ahmed Farah Mohamed">
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
 <meta name="google-site-verification" content="Gztli1sgKsof-LMKxJvAuh5WpLEWIP4DH27d_hDxGhc">
 <link rel="canonical" href="${url}">
 ${alternates}
 <meta property="og:type" content="profile">
-<meta property="og:site_name" content="AFM-CODING">
+<meta property="og:site_name" content="Ahmed Farah Mohamed">
 <meta property="og:locale" content="${LOCALE[lang]}">
 ${LANGS.filter((l) => l !== lang).map((l) => `<meta property="og:locale:alternate" content="${LOCALE[l]}">`).join('\n')}
 <meta property="og:url" content="${url}">
-<meta property="og:title" content="${esc(x.title)}">
-<meta property="og:description" content="${esc(x.desc)}">
+<meta property="og:title" content="${esc(pg.title)}">
+<meta property="og:description" content="${esc(pg.desc)}">
 <meta property="og:image" content="${ORIGIN}/brand/og-image.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Ahmed Farah Mohamed, AFM-CODING">
+<meta property="og:image:alt" content="Ahmed Farah Mohamed, DIG Yazılım, AFM-CODING">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="${esc(x.title)}">
-<meta name="twitter:description" content="${esc(x.desc)}">
+<meta name="twitter:title" content="${esc(pg.title)}">
+<meta name="twitter:description" content="${esc(pg.desc)}">
 <meta name="twitter:image" content="${ORIGIN}/brand/og-image.jpg">
 <meta name="theme-color" content="#CFE6FA">
-<script type="application/ld+json">${JSON.stringify(schema(lang)).replace(/</g, '\\u003c')}</script>
+<script type="application/ld+json">${JSON.stringify(schema(lang, sub)).replace(/</g, '\\u003c')}</script>
 <link rel="icon" type="image/svg+xml" href="/brand/favicon.svg?v=2">
 <link rel="icon" type="image/png" sizes="192x192" href="/brand/icon-192.png?v=2">
 <link rel="apple-touch-icon" href="/brand/apple-touch-icon.png?v=2">
@@ -279,29 +342,30 @@ ${LANGS.filter((l) => l !== lang).map((l) => `<meta property="og:locale:alternat
 <script>if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('anim')</script>
 <noscript><style>.anim .rv:not(.in){opacity:1;transform:none}</style></noscript>
 </head>
-<body>
+<body${sub ? ' class="alt"' : ''}>
 <a class="skip" href="#stops">${esc(x.skip)}</a>
-<canvas id="map" aria-hidden="true"></canvas>
+${sub ? '' : '<canvas id="map" aria-hidden="true"></canvas>'}
 
 <header class="bar">
-  <a class="logo" href="#top" aria-label="AFM-CODING">AFM</a>
-  <nav class="route-nav" id="route-nav" aria-label="${esc(lang === 'tr' ? 'Rota' : lang === 'en' ? 'Route' : 'Waddada')}">${[...STOPS, 'today'].map((k) => `<button type="button" data-go="${k}">${esc(x[k].place)}</button>`).join('')}</nav>
-  <p class="here" id="here" aria-live="polite"></p>
+  <a class="logo" href="${sub ? PATHS[lang] : '#top'}">Ahmed Farah Mohamed</a>
+${sub ? `  <nav class="route-nav sub-nav" aria-label="${esc(SUB.about[lang].h1)}">${subNav(lang, sub)}</nav>` : `  <nav class="route-nav" id="route-nav" aria-label="${esc(lang === 'tr' ? 'Rota' : lang === 'en' ? 'Route' : 'Waddada')}">${[...STOPS, 'today'].map((k) => `<button type="button" data-go="${k}">${esc(x[k].place)}</button>`).join('')}</nav>
+  <p class="here" id="here" aria-live="polite"></p>`}
   <nav class="lang" id="lang" aria-label="Dil, Language, Luqad" style="--at:${LANGS.indexOf(lang)}">
-    ${LANGS.map((l) => `<a href="${PATHS[l]}" hreflang="${l}" lang="${l}" aria-label="${LANG_NAME[l]}"${l === lang ? ' aria-current="page"' : ''}>${l.toUpperCase()}</a>`).join('\n    ')}
+    ${LANGS.map((l) => `<a href="${to(l)}" hreflang="${l}" lang="${l}" aria-label="${LANG_NAME[l]}"${l === lang ? ' aria-current="page"' : ''}>${l.toUpperCase()}</a>`).join('\n    ')}
   </nav>
-  <a class="bar-cta" id="bar-cta" href="#iletisim">${esc(x.cta)}</a>
+  <a class="bar-cta" id="bar-cta" href="${sub ? PATHS[lang] : ''}#iletisim">${esc(x.cta)}</a>
 </header>
 
 <main id="stops">
-  ${body(lang)}
+  ${sub ? subBody(sub, lang) : body(lang)}
 </main>
+${sub ? `<footer class="alt-foot"><nav class="sub-nav">${subNav(lang, sub)}</nav><p>© 2026 Ahmed Farah Mohamed, DIG Yazılım, AFM-CODING</p></footer>` : ''}
 
-<script defer src="https://cdn.jsdelivr.net/npm/d3-array@3.2.4/dist/d3-array.min.js"></script>
+${sub ? '' : `<script defer src="https://cdn.jsdelivr.net/npm/d3-array@3.2.4/dist/d3-array.min.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/d3-geo@3.1.1/dist/d3-geo.min.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/dist/topojson-client.min.js"></script>
 <script defer src="/i18n.js?v=${VERSION}"></script>
-<script defer src="/app.js?v=${VERSION}"></script>
+<script defer src="/app.js?v=${VERSION}"></script>`}
 </body>
 </html>
 `;
@@ -312,6 +376,12 @@ for (const lang of LANGS) {
   if (lang !== 'tr') fs.mkdirSync(lang, { recursive: true });
   fs.writeFileSync(file, page(lang));
   console.log(file, I18N[lang].title.length, I18N[lang].desc.length);
+  for (const sub of Object.keys(SUB)) {
+    const dir = subPath(sub, lang).slice(1);
+    fs.mkdirSync(dir, { recursive: true });
+    fs.writeFileSync(`${dir}index.html`, page(lang, sub));
+    console.log(dir, SUB[sub][lang].title.length, SUB[sub][lang].desc.length);
+  }
 }
 
 const IMAGES = [
@@ -325,11 +395,14 @@ fs.writeFileSync('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:xhtml="http://www.w3.org/1999/xhtml"
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
-${LANGS.map((lang) => `  <url>
-    <loc>${ORIGIN}${PATHS[lang]}</loc>
+${[null, ...Object.keys(SUB)].flatMap((sub) => LANGS.map((lang) => {
+  const to = (l) => ORIGIN + (sub ? subPath(sub, l) : PATHS[l]);
+  return `  <url>
+    <loc>${to(lang)}</loc>
     <lastmod>${TODAY}</lastmod>
-${[...LANGS.map((l) => [l, ORIGIN + PATHS[l]]), ['x-default', `${ORIGIN}/`]].map(([l, href]) => `    <xhtml:link rel="alternate" hreflang="${l}" href="${href}"/>`).join('\n')}
-${lang === 'tr' ? IMAGES.map((f) => `    <image:image><image:loc>${ORIGIN}/${f}</image:loc></image:image>`).join('\n') + '\n' : ''}  </url>`).join('\n')}
+${[...LANGS.map((l) => [l, to(l)]), ['x-default', to('tr')]].map(([l, href]) => `    <xhtml:link rel="alternate" hreflang="${l}" href="${href}"/>`).join('\n')}
+${!sub && lang === 'tr' ? IMAGES.map((f) => `    <image:image><image:loc>${ORIGIN}/${f}</image:loc></image:image>`).join('\n') + '\n' : ''}  </url>`;
+})).join('\n')}
 </urlset>
 `);
 console.log('sitemap.xml');
