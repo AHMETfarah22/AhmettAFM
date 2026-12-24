@@ -46,6 +46,9 @@ const OPEN_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" st
 const CAP_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 9.5 12 5l9.5 4.5L12 14z"/><path d="M6.5 11.8V16c1.5 1.4 3.4 2 5.5 2s4-.6 5.5-2v-4.2M21.5 9.5V15"/></svg>';
 const STACK = ['Python', 'C#', 'C++', 'PHP', 'Dart', 'JavaScript', 'Go', 'Flutter', '.NET'];
 
+// DIG logosu: I harfi matkap gibi yere iner (hareketi styles.css içinde)
+const DIG_LOGO = '<svg class="dig-logo" viewBox="0 0 267 134" role="img" aria-label="DIG"><path fill="#F4F1EA" fill-rule="evenodd" d="M0 0H52A50 50 0 0 1 52 100H0ZM29 27V73H50A23 23 0 0 0 50 27ZM267 0H213A50 50 0 0 0 213 100H267V43H217V66H239V73H215A23 23 0 0 1 215 27H251Z"/><g class="dig-i"><path fill="#C9C5BB" d="M118 0H132.500V134L118 112Z"/><path fill="#96938B" d="M132.500 0H147V112L132.500 134Z"/></g></svg>';
+
 function body(lang) {
   const x = I18N[lang];
   const card = (id) => {
@@ -117,6 +120,13 @@ function body(lang) {
           </div>
         </article>
         <article class="card rv"><div class="card-body"><h3>${esc(x.skills.title)}</h3><p class="desc">${esc(x.skills.desc)}</p><ul class="stack">${STACK.map((s) => `<li>${s}</li>`).join('')}</ul></div></article>
+        <article class="card dig-card rv">
+          <div class="dig-mark">${DIG_LOGO}</div>
+          <div class="card-body">
+            <p class="tag">${esc(x.dig.tag)}</p><h3>${esc(x.dig.title)}</h3><p class="desc">${esc(x.dig.desc)}</p>
+            <a class="go" href="${DIG_URL}${lang === 'tr' ? '' : `${lang}/`}" target="_blank" rel="noopener"><span>${esc(x.dig.link)}</span>${OPEN_ICON}</a>
+          </div>
+        </article>
         <article class="card faq-card rv" id="sss">
           <div class="card-body">
             <h3>${esc(x.faq.title)}</h3>

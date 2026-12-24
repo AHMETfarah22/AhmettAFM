@@ -67,11 +67,38 @@ function showLeadPopup(L, first, url, wa) {
 }
 const escapeHtml = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
-// Kartlar görünür oldukça belirir
+// Koordinat, bir önceki duraktan bu durağa sayarak gelir
+const coordNodes = [...document.querySelectorAll('.stop .meta')].map((el) => el.lastChild);
+const coordNumbers = (text) => (text.match(/[\d.]+/g) || []).map(Number);
+function rollCoord(meta) {
+  const i = coordNodes.findIndex((n) => n.parentNode === meta);
+  const node = coordNodes[i];
+  const finalText = node.data;
+  const to = coordNumbers(finalText);
+  const from = i > 0 ? coordNumbers(coordNodes[i - 1].finalText || coordNodes[i - 1].data) : [0, 0];
+  node.finalText = finalText;
+  const start = performance.now();
+  (function step(now) {
+    const u = clamp((now - start) / 1300);
+    const q = 1 - Math.pow(1 - u, 4);
+    let n = 0;
+    node.data = u < 1 ? finalText.replace(/[\d.]+/g, () => { const v = lerp(from[n], to[n], q).toFixed(2); n++; return v; }) : finalText;
+    if (u < 1) requestAnimationFrame(step);
+  })(start);
+}
+
+// Kartlar görünür oldukça belirir, şehir adı harf harf kalkar
 if (!reduce) {
+  document.querySelectorAll('.city').forEach((h) => {
+    const text = h.textContent;
+    h.setAttribute('aria-label', text);
+    let i = 0; // kelime ortasından bölünmesin diye her kelime ayrı kutuda
+    h.innerHTML = text.split(' ').map((w) => `<b aria-hidden="true">${[...w].map((c) => `<span style="--i:${i++}">${escapeHtml(c)}</span>`).join('')}</b>`).join(' ');
+  });
+  document.querySelectorAll('.bento, .final .cards').forEach((g) => [...g.children].forEach((c, i) => c.style.setProperty('--d', i % 2)));
   const seen = new IntersectionObserver((entries, io) => {
     entries.forEach((e) => {
-      if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+      if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); if (e.target.matches('.meta')) rollCoord(e.target); }
     });
   }, { rootMargin: '0px 0px -8% 0px' });
   document.querySelectorAll('.rv').forEach((el) => seen.observe(el));
@@ -133,6 +160,16 @@ let small = false;
 let land = null;
 let home = null;
 let somalia = null;
+let turkey = null;
+let landFrom = -1e9;
+const introFrom = performance.now();
+
+// Üst katman: bulut, yıldız ve hilal. Harita yalnız kaydırınca çizilir, bu katman hafif olduğu için sürekli akar.
+const fxCanvas = document.createElement('canvas');
+fxCanvas.id = 'fx';
+fxCanvas.setAttribute('aria-hidden', 'true');
+canvas.after(fxCanvas);
+const fx = fxCanvas.getContext('2d');
 
 function resize() {
   W = canvas.clientWidth;
@@ -141,6 +178,9 @@ function resize() {
   canvas.width = Math.round(W * ratio);
   canvas.height = Math.round(H * ratio);
   ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+  fxCanvas.width = canvas.width;
+  fxCanvas.height = canvas.height;
+  fx.setTransform(ratio, 0, 0, ratio, 0, 0);
   small = W < 860;
 }
 
@@ -158,6 +198,8 @@ async function loadLand() {
     land = new Path2D(features.map((f) => path(f) || '').join(''));
     home = new Path2D(features.filter((f) => HOME.includes(f.properties.name)).map((f) => path(f) || '').join(''));
     somalia = new Path2D(features.filter((f) => ['Somalia', 'Somaliland'].includes(f.properties.name)).map((f) => path(f) || '').join(''));
+    turkey = new Path2D(features.filter((f) => ['Turkey', 'Türkiye'].includes(f.properties.name)).map((f) => path(f) || '').join(''));
+    landFrom = performance.now();
     dirty = true;
   } catch (e) {
     // Harita gelmezse rota ve içerik yine çalışır.
@@ -197,7 +239,7 @@ function stateAt(y) {
   const b = frames[Math.min(i + 1, frames.length - 1)];
   const u = b.y > a.y ? ease(clamp((y - a.y) / (b.y - a.y))) : 0;
   return {
-    f: lerp(a.f, b.f, u), k: Math.exp(lerp(Math.log(a.k), Math.log(b.k), u)),
+    turn: i + u, f: lerp(a.f, b.f, u), k: Math.exp(lerp(Math.log(a.k), Math.log(b.k), u)),
     fit: lerp(a.fit, b.fit, u), ax: lerp(a.ax, b.ax, u), ay: lerp(a.ay, b.ay, u),
     lift: lerp(a.lift || 0, b.lift || 0, u),
     transit: b.f !== a.f ? Math.sin(Math.PI * clamp((y - a.y) / (b.y - a.y))) : 0,
@@ -245,7 +287,7 @@ const clouds = Array.from({ length: 16 }, (_, i) => ({
   depth: 0.55 + cloudRandom() * 0.95,
 }));
 
-function drawClouds(s) {
+function drawClouds(s, time) {
   const flight = Math.pow(clamp(s.transit), 2.4);
   if (flight < 0.01 && s.lift < 0.01) return;
   const span = H + 700;
@@ -253,7 +295,7 @@ function drawClouds(s) {
     const scale = c.depth * (small ? 0.9 : 1.35);
     const w = 720 * scale;
     const h = 380 * scale;
-    const x = ((c.x * (W + w) + s.f * 520 * c.depth) % (W + w)) - w;
+    const x = ((c.x * (W + w) + s.f * 520 * c.depth + time * 7 * c.depth) % (W + w)) - w;
     const y = ((c.y * span + s.f * 5200 * c.depth) % span) - 350;
     // Açılışta bulutlar yalnızca alt kenarda, başlığın altında kalır
     const bottom = clamp(((y + h / 2) / H - 0.56) / 0.26);
@@ -261,10 +303,12 @@ function drawClouds(s) {
     const clear = small
       ? clamp((0.62 - (y + h / 2) / H) / 0.2)
       : s.ax >= 0.5 ? clamp(((x + w / 2) / W - 0.46) / 0.18) : clamp((0.54 - (x + w / 2) / W) / 0.18);
-    ctx.globalAlpha = Math.max(flight * 0.82 * Math.max(clear, 0.12), s.lift * bottom * 0.95);
-    ctx.drawImage(c.sprite, x, y, w, h);
+    const alpha = Math.max(flight * 0.82 * Math.max(clear, 0.12), s.lift * bottom * 0.95);
+    if (alpha < 0.01 || y > H || y + h < 0) return;
+    fx.globalAlpha = alpha;
+    fx.drawImage(c.sprite, x, y, w, h);
   });
-  ctx.globalAlpha = 1;
+  fx.globalAlpha = 1;
 }
 
 function skyAt(f) {
@@ -274,16 +318,16 @@ function skyAt(f) {
   return SKY[i][1].map((c, n) => Math.round(lerp(c, SKY[i + 1][1][n], u)));
 }
 
-function starPath(x, y, r) {
-  ctx.beginPath();
+function starPath(g, x, y, r, turn = 0) {
+  g.beginPath();
   for (let i = 0; i < 10; i++) {
-    const a = -Math.PI / 2 + (i * Math.PI) / 5;
+    const a = -Math.PI / 2 + (i * Math.PI) / 5 + turn;
     const q = i % 2 ? r * 0.382 : r;
     const px = x + Math.cos(a) * q;
     const py = y + Math.sin(a) * q;
-    if (i) ctx.lineTo(px, py); else ctx.moveTo(px, py);
+    if (i) g.lineTo(px, py); else g.moveTo(px, py);
   }
-  ctx.closePath();
+  g.closePath();
 }
 
 const here = document.getElementById('here');
@@ -291,7 +335,9 @@ let lastPlace = '';
 let lastKey = '';
 let lastSky = '';
 
-function draw(y) {
+let scene = null; // son çizilen harita durumu; üst katman bunu kullanır
+
+function draw(y, now) {
   const s = stateAt(y);
   if (!s) return;
   const star = pointAt(s.f);
@@ -322,6 +368,7 @@ function draw(y) {
 
   if (land) {
     ctx.save();
+    ctx.globalAlpha = reduce ? 1 : ease(clamp((now - landFrom) / 900)); // harita birden değil, yumuşak gelir
     ctx.translate(tx, ty);
     ctx.scale(k, k);
     ctx.fillStyle = `rgba(${Math.round(lerp(255, 52, s.lift))},${Math.round(lerp(255, 112, s.lift))},${Math.round(lerp(255, 170, s.lift))},${lerp(0.13, 0.2, s.lift)})`;
@@ -332,20 +379,27 @@ function draw(y) {
       ctx.fillStyle = `rgba(42,111,201,${0.95 * s.lift})`;
       ctx.fill(somalia);
     }
+    const reached = clamp((s.f - 0.62) / 0.3);
+    if (reached > 0) { // yıldız yaklaştıkça Türkiye aydınlanır
+      ctx.fillStyle = `rgba(255,255,255,${0.2 * ease(reached)})`;
+      ctx.fill(turkey);
+    }
     ctx.strokeStyle = 'rgba(255,255,255,.6)';
     ctx.lineWidth = 1.1 / k;
     ctx.stroke(home);
     ctx.restore();
   }
 
-  // Gidilecek yol
+  // Gidilecek yol. Açılışta Garowe'den İstanbul'a doğru çizilir.
+  const reach = reduce ? 1 : ease(clamp((now - introFrom) / 2200));
+  const last = star.index + 1 + Math.round((points.length - star.index - 1) * reach);
   ctx.setLineDash([3, 8]);
   ctx.lineCap = 'round';
   ctx.lineWidth = 2;
   ctx.strokeStyle = s.lift > 0.5 ? 'rgba(16,35,60,.4)' : 'rgba(255,255,255,.5)';
   ctx.beginPath();
   ctx.moveTo(toX(star.x), toY(star.y));
-  for (let i = star.index + 1; i < points.length; i++) ctx.lineTo(toX(points[i][0]), toY(points[i][1]));
+  for (let i = star.index + 1; i < last; i++) ctx.lineTo(toX(points[i][0]), toY(points[i][1]));
   ctx.stroke();
   ctx.setLineDash([]);
 
@@ -364,56 +418,7 @@ function draw(y) {
   ctx.stroke();
   ctx.restore();
 
-  drawClouds(s);
-
-  // Şehirler
-  ctx.font = `600 ${small ? 13 : 15}px "Inter Tight", sans-serif`;
-  ctx.textBaseline = 'middle';
-  CITIES.forEach((c) => {
-    if (s.lift > 0.5 && c.key !== 'garowe') return; // açılışta yazılara karışmasın
-    const p = project(c.lonlat);
-    const px = toX(p[0]);
-    const py = toY(p[1]);
-    ctx.fillStyle = labelColor;
-    ctx.beginPath();
-    ctx.arc(px, py, 5, 0, 6.3);
-    ctx.fill();
-    const name = t()[c.key].place;
-    const gap = Math.hypot(px - sx, py - sy) < R * 1.6 ? R * (1.3 + arrive * 0.9) + 8 : 13;
-    if (c.key === 'canakkale' && px - gap - ctx.measureText(name).width < 8) {
-      ctx.textAlign = 'left';
-      ctx.fillText(name, Math.max(8, px - 40), py + R + 14);
-    } else {
-      ctx.textAlign = c.key === 'canakkale' ? 'right' : 'left';
-      ctx.fillText(name, px + (c.key === 'canakkale' ? -gap : gap), py - 1);
-    }
-  });
-
-  // Yıldız, sonda hilalle buluşur
-  ctx.save();
-  ctx.fillStyle = 'rgba(255,255,255,.16)';
-  ctx.beginPath();
-  ctx.arc(sx, sy, R * 1.25, 0, Math.PI * 2);
-  ctx.fill();
-  ctx.fillStyle = '#FFFFFF';
-  const offset = arrive * R * 1.15;
-  starPath(sx + offset, sy, R * (1 - arrive * 0.45));
-  ctx.fill();
-  ctx.restore();
-
-  if (arrive > 0) {
-    ctx.save();
-    ctx.globalAlpha = arrive;
-    ctx.beginPath();
-    ctx.rect(sx - R * 3, sy - R * 3, R * 6, R * 6);
-    ctx.arc(sx + R * 0.28, sy, R * 0.8, 0, Math.PI * 2, true);
-    ctx.clip('evenodd');
-    ctx.fillStyle = '#FFFFFF';
-    ctx.beginPath();
-    ctx.arc(sx, sy, R, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.restore();
-  }
+  scene = { s, star, sx, sy, arrive, R, toX, toY, labelColor };
 
   if (s.place !== lastPlace) {
     lastPlace = s.place;
@@ -421,27 +426,196 @@ function draw(y) {
   }
   if (s.key !== lastKey) {
     lastKey = s.key;
-    document.querySelectorAll('[data-go]').forEach((b) => b.classList.toggle('on', b.dataset.go === s.key));
+    markNav(s.key);
+  }
+}
+
+// Üstünde durulan durağın hapı menüde kayar
+const routeNav = document.getElementById('route-nav');
+function markNav(key) {
+  let on = null;
+  routeNav.querySelectorAll('[data-go]').forEach((b) => {
+    const is = b.dataset.go === key;
+    b.classList.toggle('on', is);
+    if (is) on = b;
+  });
+  routeNav.style.setProperty('--on', on ? 1 : 0);
+  if (on) {
+    routeNav.style.setProperty('--x', `${on.offsetLeft}px`);
+    routeNav.style.setProperty('--w', `${on.offsetWidth}px`);
+  }
+}
+
+const cityFraction = CITIES.map((c) => fractionOfWay(STOP_WAY[c.key]));
+const cityPoint = CITIES.map((c) => project(c.lonlat));
+const night = Array.from({ length: 80 }, () => ({ x: cloudRandom(), y: cloudRandom(), r: 0.6 + cloudRandom() * 1.5, p: cloudRandom() * 6.3 }));
+const sparks = [];
+const rings = [];
+const near = CITIES.map(() => true); // ilk karede halka çıkmasın
+let landed = null;
+let lastF = null;
+let trail = 0;
+
+function burst(sx, sy) {
+  for (let i = 0; i < 16; i++) {
+    const a = (i / 16) * Math.PI * 2;
+    const v = 90 + (i % 3) * 45;
+    sparks.push({ screen: true, x: sx, y: sy, vx: Math.cos(a) * v, vy: Math.sin(a) * v, r: 4 + (i % 3) * 2, age: 0, life: 1.3, turn: a });
+  }
+}
+
+function drawFx(now, dt) {
+  const { s, star, sx, sy, arrive, R, toX, toY, labelColor } = scene;
+  const time = reduce ? 0 : now / 1000;
+  fx.clearRect(0, 0, W, H);
+
+  // Gece: yolun ortasında gökyüzü yıldızlanır
+  const dark = clamp(1 - Math.abs(s.f - 0.5) / 0.3) * (1 - s.lift);
+  if (dark > 0.01) {
+    fx.fillStyle = '#FFFFFF';
+    for (let i = 0; i < (small ? 40 : 80); i++) {
+      const n = night[i];
+      const y = (((n.y + s.f * n.r * 0.5) % 1) + 1) % 1;
+      fx.globalAlpha = dark * (0.45 + 0.4 * Math.sin(time * 1.6 + n.p));
+      fx.fillRect(n.x * W, y * H, n.r * 1.5, n.r * 1.5);
+    }
+    fx.globalAlpha = 1;
+  }
+
+  drawClouds(s, time);
+
+  // Şehirler
+  fx.font = `600 ${small ? 13 : 15}px "Inter Tight", sans-serif`;
+  fx.textBaseline = 'middle';
+  CITIES.forEach((c, i) => {
+    if (s.lift > 0.5 && c.key !== 'garowe') return; // açılışta yazılara karışmasın
+    const px = toX(cityPoint[i][0]);
+    const py = toY(cityPoint[i][1]);
+    fx.fillStyle = labelColor;
+    fx.beginPath();
+    fx.arc(px, py, 5, 0, 6.3);
+    fx.fill();
+    const name = t()[c.key].place;
+    const gap = Math.hypot(px - sx, py - sy) < R * 1.6 ? R * (1.3 + arrive * 0.9) + 8 : 13;
+    if (c.key === 'canakkale' && px - gap - fx.measureText(name).width < 8) {
+      fx.textAlign = 'left';
+      fx.fillText(name, Math.max(8, px - 40), py + R + 14);
+    } else {
+      fx.textAlign = c.key === 'canakkale' ? 'right' : 'left';
+      fx.fillText(name, px + (c.key === 'canakkale' ? -gap : gap), py - 1);
+    }
+  });
+
+  if (!reduce) {
+    // Yıldız ilerlerken arkasında ışık kırıntısı bırakır; kırıntılar haritaya bağlı kalır
+    const moved = lastF === null ? 0 : Math.abs(s.f - lastF);
+    lastF = s.f;
+    trail = Math.min(trail + moved * 420, 6);
+    while (trail >= 1) {
+      trail--;
+      if (sparks.length < 90) {
+        const spread = (R * 0.7) / s.k;
+        sparks.push({ x: star.x + (Math.random() - 0.5) * spread, y: star.y + (Math.random() - 0.5) * spread, r: 2.5 + Math.random() * 5, age: 0, life: 0.8 + Math.random() * 0.9, turn: Math.random() * 6 });
+      }
+    }
+    // Şehre varınca iki halka yayılır
+    cityFraction.forEach((f, i) => {
+      const d = Math.abs(s.f - f);
+      if (d < 0.006 && !near[i]) { near[i] = true; rings.push({ age: 0, i }, { age: -0.28, i }); }
+      if (d > 0.03) near[i] = false;
+    });
+    // Hilal yerine oturunca yıldızlar saçılır
+    const isLanded = arrive > 0.985;
+    if (landed === false && isLanded) burst(sx, sy);
+    if (landed === null || isLanded || arrive < 0.6) landed = isLanded;
+
+    fx.strokeStyle = '#FFFFFF';
+    for (let i = rings.length - 1; i >= 0; i--) {
+      const g = rings[i];
+      g.age += dt;
+      if (g.age > 1.5) { rings.splice(i, 1); continue; }
+      if (g.age < 0) continue;
+      const u = 1 - Math.pow(1 - g.age / 1.5, 3);
+      fx.globalAlpha = (1 - u) * 0.8;
+      fx.lineWidth = 3 * (1 - u) + 0.5;
+      fx.beginPath();
+      fx.arc(toX(cityPoint[g.i][0]), toY(cityPoint[g.i][1]), R + u * (small ? 80 : 150), 0, 6.3);
+      fx.stroke();
+    }
+    fx.fillStyle = '#FFFFFF';
+    for (let i = sparks.length - 1; i >= 0; i--) {
+      const p = sparks[i];
+      p.age += dt;
+      if (p.age > p.life) { sparks.splice(i, 1); continue; }
+      const u = p.age / p.life;
+      if (p.screen) { p.x += p.vx * dt; p.y += p.vy * dt; p.vx *= 1 - 1.6 * dt; p.vy *= 1 - 1.6 * dt; }
+      fx.globalAlpha = (1 - u) * 0.9;
+      starPath(fx, p.screen ? p.x : toX(p.x), p.screen ? p.y : toY(p.y), p.r * (1 - u * 0.6), p.turn + p.age * 2);
+      fx.fill();
+    }
+    fx.globalAlpha = 1;
+  }
+
+  // Yıldız: her durak arasında döner ve durakta yine dik durur. Sonda hilalle buluşur.
+  const born = reduce ? 1 : clamp((now - introFrom - 250) / 700);
+  const pop = born < 1 ? 1 + 2.7 * Math.pow(born - 1, 3) + 1.7 * Math.pow(born - 1, 2) : 1;
+  const beat = 1 + 0.07 * Math.sin(time * 2.2);
+  fx.fillStyle = 'rgba(255,255,255,.16)';
+  fx.beginPath();
+  fx.arc(sx, sy, Math.max(0, R * 1.25 * pop * beat), 0, 6.3);
+  fx.fill();
+  const offset = arrive * R * 1.15;
+  const turn = reduce ? 0 : s.turn * Math.PI * 0.8 + (pop - 1) * 1.5;
+  fx.fillStyle = '#FFFFFF';
+  starPath(fx, sx + offset, sy, Math.max(0, R * (1 - arrive * 0.45) * pop), turn);
+  fx.fill();
+
+  if (arrive > 0) {
+    fx.save();
+    fx.globalAlpha = arrive;
+    fx.translate(sx, sy);
+    if (!reduce) fx.rotate((arrive - 1) * 2.4);
+    fx.beginPath();
+    fx.rect(-R * 3, -R * 3, R * 6, R * 6);
+    fx.arc(R * 0.28, 0, R * 0.8, 0, Math.PI * 2, true);
+    fx.clip('evenodd');
+    fx.beginPath();
+    fx.arc(0, 0, R, 0, Math.PI * 2);
+    fx.fill();
+    fx.restore();
   }
 }
 
 // Döngü
 let curY = scrollY;
-let dirty = true;
-function tick() {
+let lastNow = 0;
+let idle = 0;
+function tick(now) {
+  const dt = Math.min((now - lastNow) / 1000, 0.05);
   const target = scrollY;
-  if (Math.abs(target - curY) > 0.25 || dirty) {
-    curY = reduce ? target : curY + (target - curY) * 0.12;
+  const moving = Math.abs(target - curY) > 0.25;
+  const opening = !reduce && (now - introFrom < 2300 || now - landFrom < 950);
+  if (moving || dirty || opening) {
+    // Kare hızından bağımsız yumuşatma: 60 ve 120 Hz ekranda aynı hızda akar
+    curY = reduce ? target : curY + (target - curY) * (1 - Math.pow(0.88, dt * 60));
     if (Math.abs(target - curY) <= 0.25) curY = target;
+    draw(curY, now);
+    if (reduce && scene) drawFx(now, 0);
     dirty = false;
-    draw(curY);
   }
+  // Durunca telefonda iki karede bir çizilir, pil harcamaz
+  idle = moving ? 0 : idle + 1;
+  if (!reduce && scene && (moving || !small || sparks.length || rings.length || idle % 2 === 0)) {
+    drawFx(now, small && !moving && !sparks.length && !rings.length ? dt * 2 : dt);
+  }
+  lastNow = now;
   requestAnimationFrame(tick);
 }
 
 function layout() {
   resize();
   measure();
+  if (lastKey) markNav(lastKey);
   dirty = true;
 }
 
