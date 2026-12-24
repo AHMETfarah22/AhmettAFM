@@ -82,9 +82,9 @@ function tscanCard(lang, cls = '') {
 const SUB = {
   about: {
     path: { tr: 'hakkimda', en: 'about', so: 'igu-saabsan' },
-    tr: { name: 'Hakkımda', title: 'Ahmed Farah Mohamed Kimdir? | DIG Yazılım ve AFM-CODING Kurucusu', desc: "Ahmed Farah Mohamed, Türkiye'de yaşayan Somalili full-stack geliştirici. DIG Yazılım ve AFM-CODING'in kurucusu, Mode Academy'de yazılım geliştirici.", h1: 'Ahmed Farah Mohamed', lede: "Türkiye'de yaşayan Somalili bir full-stack geliştiriciyim. DIG Yazılım'ı ve AFM-CODING'i kurdum. Mode Academy'de yazılım geliştirici ve yönetim mentörüyüm.", firms: 'Kurduğum iki marka', afm: 'Kurucusu olduğum yazılım markası. Bu site ve kişisel işlerim bu adla yayında.' },
-    en: { name: 'About', title: 'Who Is Ahmed Farah Mohamed? | Founder of DIG and AFM-CODING', desc: 'Ahmed Farah Mohamed is a Somali full-stack developer living in Turkey. Founder of DIG Software and AFM-CODING, software developer at Mode Academy.', h1: 'Ahmed Farah Mohamed', lede: "I'm a Somali full-stack developer living in Turkey. I founded DIG Software and AFM-CODING, and I'm a software developer and management mentor at Mode Academy.", firms: 'The two brands I founded', afm: 'The software brand I founded. This site and my personal work are published under this name.' },
-    so: { name: 'Igu saabsan', title: 'Waa kuma Ahmed Farah Mohamed? | Aasaasaha DIG iyo AFM-CODING', desc: 'Ahmed Farah Mohamed waa horumariye Full-Stack oo Soomaaliyeed, Turkiga ku nool. Aasaasaha DIG Software iyo AFM-CODING.', h1: 'Ahmed Farah Mohamed', lede: 'Waxaan ahay horumariye Full-Stack oo Soomaaliyeed, Turkiga ku nool. Waxaan aasaasay DIG Software iyo AFM-CODING. Mode Academy waxaan ka ahay horumariye software iyo lataliye maamul.', firms: 'Labada astaan ee aan aasaasay', afm: 'Astaanta software-ka ee aan aasaasay. Boggan iyo shaqooyinkayga gaarka ah magacan ayay ku baxaan.' },
+    tr: { name: 'Hakkımda', title: 'Ahmed Farah Mohamed Kimdir? | DIG Yazılım ve AFM-CODING Kurucusu', desc: "Ahmed Farah Mohamed, Türkiye'de yaşayan Somalili full-stack geliştirici. DIG Yazılım ve AFM-CODING'in kurucusu, Mode Academy'de yazılım geliştirici.", h1: 'Ahmed Farah Mohamed', lede: "Türkiye'de yaşayan Somalili bir full-stack geliştiriciyim. DIG Yazılım'ı ve AFM-CODING'i kurdum. Mode Academy'de yazılım geliştirici ve yönetim mentörüyüm.", firms: 'Kurduğum iki marka', who: 'Ahmed Farah Mohamed kim?', photos: 'Fotoğraflar', links: 'Sitelerim ve hesaplarım', cap: ['DIG Yazılım kurucusu', 'Mode Academy', 'kod yazarken', 'AFM-CODING'], afm: 'Kurucusu olduğum yazılım markası. Bu site ve kişisel işlerim bu adla yayında.' },
+    en: { name: 'About', title: 'Who Is Ahmed Farah Mohamed? | Founder of DIG and AFM-CODING', desc: 'Ahmed Farah Mohamed is a Somali full-stack developer living in Turkey. Founder of DIG Software and AFM-CODING, software developer at Mode Academy.', h1: 'Ahmed Farah Mohamed', lede: "I'm a Somali full-stack developer living in Turkey. I founded DIG Software and AFM-CODING, and I'm a software developer and management mentor at Mode Academy.", firms: 'The two brands I founded', who: 'Who is Ahmed Farah Mohamed?', photos: 'Photos', links: 'My sites and accounts', cap: ['Founder of DIG Software', 'Mode Academy', 'writing code', 'AFM-CODING'], afm: 'The software brand I founded. This site and my personal work are published under this name.' },
+    so: { name: 'Igu saabsan', title: 'Waa kuma Ahmed Farah Mohamed? | Aasaasaha DIG iyo AFM-CODING', desc: 'Ahmed Farah Mohamed waa horumariye Full-Stack oo Soomaaliyeed, Turkiga ku nool. Aasaasaha DIG Software iyo AFM-CODING.', h1: 'Ahmed Farah Mohamed', lede: 'Waxaan ahay horumariye Full-Stack oo Soomaaliyeed, Turkiga ku nool. Waxaan aasaasay DIG Software iyo AFM-CODING. Mode Academy waxaan ka ahay horumariye software iyo lataliye maamul.', firms: 'Labada astaan ee aan aasaasay', who: 'Waa kuma Ahmed Farah Mohamed?', photos: 'Sawirro', links: 'Boggaggayga iyo akoonnadayda', cap: ['Aasaasaha DIG Software', 'Mode Academy', 'Isagoo code qoraya', 'AFM-CODING'], afm: 'Astaanta software-ka ee aan aasaasay. Boggan iyo shaqooyinkayga gaarka ah magacan ayay ku baxaan.' },
   },
   projects: {
     path: { tr: 'projeler', en: 'projects', so: 'mashaariic' },
@@ -99,6 +99,8 @@ const SUB = {
     so: { name: 'Xiriir', title: 'Xiriir | Ahmed Farah Mohamed', desc: 'La xiriir Ahmed Farah Mohamed: Soomaaliya +252 90 755 4481, Turkiga +90 541 626 4074, WhatsApp, Instagram iyo GitHub.', h1: 'La xiriir', lede: 'Ku qor af Soomaali, Turki ama Ingiriis. Jawaabta ugu dhaqsaha badan waa WhatsApp.', form: 'Codso tusaale website bilaash ah' },
   },
 };
+const PHOTOS = [['ahmed-farah-mohamed-dig-yazilim.webp', 937, 1024], ['ahmed-farah-mohamed-mode-academy.webp', 800, 1422], ['ahmed-farah-mohamed-kod-yazarken.webp', 900, 1200], ['afm-coding-ahmed-farah-mohamed.webp', 1000, 1000]];
+const LINKEDIN = 'https://www.linkedin.com/in/ahmed-farah-mohamed-498b70349/';
 const subPath = (key, lang) => `${PATHS[lang]}${SUB[key].path[lang]}/`;
 const subNav = (lang, now) => Object.keys(SUB).map((k) => `<a href="${subPath(k, lang)}"${k === now ? ' aria-current="page"' : ''}>${esc(SUB[k][lang].name)}</a>`).join('');
 const digCard = (lang, cls = '') => {
@@ -119,14 +121,19 @@ const contactLinks = (lang) => `<ul class="links icon-links">
               <li><a href="https://github.com/AHMETfarah22" target="_blank" rel="noopener">${GITHUB_ICON}<span>GitHub</span></a></li>
             </ul>`;
 
+const withLink = (text, lang) => esc(text).replace('dıg.com', `<a href="${DIG_URL}${lang === 'tr' ? '' : `${lang}/`}" target="_blank" rel="noopener">dıg.com</a>`);
+
 function subBody(key, lang) {
   const x = I18N[lang];
   const s = SUB[key][lang];
   if (key === 'about') return `<section class="sub-head me-head"><div><h1>${esc(s.h1)}</h1><p>${esc(s.lede)}</p></div>
     <img src="${ASSETS}ahmed-farah-mohamed-afm-coding.jpg" alt="${esc(x.portrait)}" width="896" height="1195" fetchpriority="high"></section>
   <section><dl class="facts">${x.facts.map(([a, b]) => `<div><dt>${esc(a)}</dt><dd>${esc(b)}</dd></div>`).join('')}</dl></section>
+  <section class="who"><h2>${esc(s.who)}</h2><p>${withLink(x.faq.items.find(([q]) => q === s.who)[1], lang)}</p></section>
   <section class="final"><h2>${esc(s.firms)}</h2>${digCard(lang)}
     <article class="card afm-card"><div class="card-body"><h3>AFM-CODING</h3><p class="desc">${esc(s.afm)}</p><a class="go" href="${PATHS[lang]}"><span>afmcoding.com</span>${OPEN_ICON}</a></div></article></section>
+  <section><h2>${esc(s.photos)}</h2><div class="photos">${PHOTOS.map(([f, w, h], n) => `<figure><img src="${ASSETS}gallery/${f}" width="${w}" height="${h}" loading="lazy" decoding="async" alt="${esc(`Ahmed Farah Mohamed, ${s.cap[n]}`)}"><figcaption>Ahmed Farah Mohamed, ${esc(s.cap[n])}</figcaption></figure>`).join('')}</div></section>
+  <section><h2>${esc(s.links)}</h2><ul class="links icon-links">${[['dıg.com', DIG_URL + (lang === 'tr' ? '' : `${lang}/`)], ['afmcoding.com', PATHS[lang]], ['LinkedIn', LINKEDIN], ['GitHub', 'https://github.com/AHMETfarah22'], ['Instagram: dig.yazilim', 'https://www.instagram.com/dig.yazilim/'], ['Instagram: ahmett_kr12', 'https://www.instagram.com/ahmett_kr12/']].map(([n, u]) => `<li><a href="${u}"${u[0] === '/' ? '' : ' target="_blank" rel="me noopener"'}>${esc(n)}</a></li>`).join('')}</ul></section>
   <section><h2>${esc(x.skills.title)}</h2><p>${esc(x.skills.desc)}</p><ul class="stack">${STACK.map((t) => `<li>${t}</li>`).join('')}</ul></section>`;
   if (key === 'projects') return `<section class="sub-head"><h1>${esc(s.h1)}</h1><p>${esc(s.lede)}</p></section>
   <section class="cards bento">${tscanCard(lang)}
@@ -274,6 +281,7 @@ function schema(lang, sub) {
         url: `${ORIGIN}/`, description: x.desc,
         image: [
           image('ahmed-farah-mohamed-afm-coding.jpg', 896, 1195, 'Ahmed Farah Mohamed, AFM-CODING'),
+          image(`gallery/${PHOTOS[0][0]}`, 937, 1024, 'Ahmed Farah Mohamed, DIG Yazılım'),
           image('gallery/afm-coding-ahmed-farah-mohamed.webp', 1000, 1000, 'AFM-CODING, Ahmed Farah Mohamed'),
           image('gallery/ahmed-farah-mohamed-mode-academy.webp', 800, 1422, 'Ahmed Farah Mohamed, Mode Academy'),
           image('gallery/ahmed-farah-mohamed-kod-yazarken.webp', 900, 1200, 'Ahmed Farah Mohamed'),
@@ -284,7 +292,8 @@ function schema(lang, sub) {
         knowsLanguage: ['so', 'tr', 'en'],
         worksFor: [{ '@id': `${ORIGIN}/#org` }, { '@id': `${DIG_URL}#org` }, { '@type': 'Organization', name: 'Mode Academy', url: 'https://modeacademy.tr/' }],
         knowsAbout: ['Full-Stack Development', 'Web Design', 'Software Architecture', 'UI/UX Design', 'AI Integration', 'Hotel Management Systems', 'Flutter'],
-        sameAs: ['https://github.com/AHMETfarah22', 'https://www.instagram.com/ahmett_kr12/'],
+        sameAs: ['https://github.com/AHMETfarah22', 'https://www.instagram.com/ahmett_kr12/', LINKEDIN],
+        disambiguatingDescription: x.faq.items.find(([q]) => q === SUB.about[lang].who)[1],
       },
       ...(sub ? [{ '@type': 'BreadcrumbList', itemListElement: [['Ahmed Farah Mohamed', ORIGIN + PATHS[lang]], [pg.name, url]].map(([name, item], i) => ({ '@type': 'ListItem', position: i + 1, name, item })) }] : [{
         '@type': 'FAQPage', '@id': `${url}#faq`, inLanguage: lang,
@@ -401,7 +410,7 @@ ${[null, ...Object.keys(SUB)].flatMap((sub) => LANGS.map((lang) => {
     <loc>${to(lang)}</loc>
     <lastmod>${TODAY}</lastmod>
 ${[...LANGS.map((l) => [l, to(l)]), ['x-default', to('tr')]].map(([l, href]) => `    <xhtml:link rel="alternate" hreflang="${l}" href="${href}"/>`).join('\n')}
-${!sub && lang === 'tr' ? IMAGES.map((f) => `    <image:image><image:loc>${ORIGIN}/${f}</image:loc></image:image>`).join('\n') + '\n' : ''}  </url>`;
+${sub === 'about' && lang === 'tr' ? ['assets/ahmed-farah-mohamed-afm-coding.jpg', ...PHOTOS.map(([f]) => `assets/gallery/${f}`)].map((f) => `    <image:image><image:loc>${ORIGIN}/${f}</image:loc></image:image>`).join('\n') + '\n' : ''}${!sub && lang === 'tr' ? IMAGES.map((f) => `    <image:image><image:loc>${ORIGIN}/${f}</image:loc></image:image>`).join('\n') + '\n' : ''}  </url>`;
 })).join('\n')}
 </urlset>
 `);

@@ -45,6 +45,11 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://afmcoding.com/en/about/"/>
     <xhtml:link rel="alternate" hreflang="so" href="https://afmcoding.com/so/igu-saabsan/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://afmcoding.com/hakkimda/"/>
+    <image:image><image:loc>https://afmcoding.com/assets/ahmed-farah-mohamed-afm-coding.jpg</image:loc></image:image>
+    <image:image><image:loc>https://afmcoding.com/assets/gallery/ahmed-farah-mohamed-dig-yazilim.webp</image:loc></image:image>
+    <image:image><image:loc>https://afmcoding.com/assets/gallery/ahmed-farah-mohamed-mode-academy.webp</image:loc></image:image>
+    <image:image><image:loc>https://afmcoding.com/assets/gallery/ahmed-farah-mohamed-kod-yazarken.webp</image:loc></image:image>
+    <image:image><image:loc>https://afmcoding.com/assets/gallery/afm-coding-ahmed-farah-mohamed.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://afmcoding.com/en/about/</loc>
