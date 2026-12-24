@@ -1,6 +1,13 @@
-# AhmettAFM
+# Ahmed Farah Mohamed | Founder of DIG Software and AFM-CODING
 
-Personal portfolio for Ahmed Farah Mohamed, published as a static site with GitHub Pages.
+Source of [afmcoding.com](https://afmcoding.com), the portfolio of Ahmed Farah Mohamed, a Somali full-stack developer in Turkey.
+
+He founded two brands:
+
+- **[DIG Software (DIG Yazılım)](https://xn--dg-hpa.com/en/)**, dıg.com: websites, management systems and mobile apps for hotels, schools and restaurants in Turkey and Somalia. DIG stands for Data, Intelligence and Games.
+- **[AFM-CODING](https://afmcoding.com)**: his software and web development brand.
+
+The site is static and published with GitHub Pages.
 
 ## Publish
 
@@ -26,7 +33,7 @@ All text lives in `i18n.js` (Turkish, English, Somali; every language has the sa
 node build.mjs
 ```
 
-This writes `index.html` (Turkish), `en/index.html`, `so/index.html` and `sitemap.xml`. Do not edit those files by hand; change `i18n.js` or `build.mjs` and run the build. The deploy workflow also runs it on every push.
+This writes `index.html` (Turkish), `en/index.html`, `so/index.html`, the about, projects and contact pages of each language, and `sitemap.xml`. The texts of those sub pages are in `SUB` inside `build.mjs`. Do not edit those files by hand; change `i18n.js` or `build.mjs` and run the build. The deploy workflow also runs it on every push.
 
 The content is written into the HTML so search engines read it without running JavaScript. Each language has its own address, title, description, canonical and hreflang links. `app.js` only draws the map and handles the forms.
 

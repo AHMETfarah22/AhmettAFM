@@ -193,7 +193,7 @@ function body(lang) {
           <div class="card-body">
             <h3>${esc(x.faq.title)}</h3>
             <div class="faq">${x.faq.items.map(([q, a]) => `
-              <details name="faq"><summary>${esc(q)}</summary><p>${esc(a).replace(/\+(\d+) (\d+) (\d+) (\d+)/g, `+$1${NBSP}$2${NBSP}$3${NBSP}$4`)}</p></details>`).join('')}
+              <details name="faq"><summary>${esc(q)}</summary><p>${esc(a).replace(/\+(\d+) (\d+) (\d+) (\d+)/g, `+$1${NBSP}$2${NBSP}$3${NBSP}$4`).replace('dıg.com', `<a href="${DIG_URL}${lang === 'tr' ? '' : `${lang}/`}" target="_blank" rel="noopener">dıg.com</a>`)}</p></details>`).join('')}
             </div>
           </div>
         </article>

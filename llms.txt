@@ -2,6 +2,11 @@
 
 > Ahmed Farah Mohamed is a Somali full-stack developer who lives and works in Turkey and the founder of DIG Yazılım (DIG Software, dıg.com) and AFM-CODING. He builds websites, hotel management systems, portals, mobile apps and AI integrations for businesses in Garowe (Puntland, Somalia), Çanakkale, Istanbul and Kırşehir, and remotely anywhere in Turkey and Somalia. He works in Somali, Turkish and English.
 
+## Companies he founded
+
+- [DIG Yazılım / DIG Software](https://xn--dg-hpa.com/) (dıg.com): websites, management systems and mobile apps for hotels, schools and restaurants
+- [AFM-CODING](https://afmcoding.com/): his software and web development brand
+
 ## Pages
 
 - [Türkçe](https://afmcoding.com/): Türkiye'de Somalili yazılımcı; Garowe ve Çanakkale için web sitesi ve yazılım
@@ -22,6 +27,5 @@
 
 - Turkey: +90 541 626 4074 (phone and WhatsApp)
 - Somalia: +252 90 755 4481
-- Company: DIG Yazılım, https://xn--dg-hpa.com/ (dıg.com)
 - GitHub: https://github.com/AHMETfarah22
 - Instagram: https://www.instagram.com/ahmett_kr12/
