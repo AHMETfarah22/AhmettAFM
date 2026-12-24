@@ -1,6 +1,7 @@
 // Sayfaları üretir: index.html (tr), en/index.html, so/index.html, sitemap.xml.
 // Metinler i18n.js dosyasında. Çalıştır: node build.mjs
 // İçerik HTML'e gömülür; böylece arama motorları JavaScript çalıştırmadan okur.
+import { createHash } from 'node:crypto';
 import fs from 'node:fs';
 import vm from 'node:vm';
 
@@ -14,7 +15,8 @@ const PATHS = { tr: '/', en: '/en/', so: '/so/' };
 const LOCALE = { tr: 'tr_TR', en: 'en_US', so: 'so_SO' };
 const LANG_NAME = { tr: 'Türkçe', en: 'English', so: 'Soomaali' };
 const TODAY = new Date().toISOString().slice(0, 10);
-const VERSION = TODAY.replace(/-/g, '');
+// Dosyaların içeriğinden üretilir; aynı gün ikinci yayında da tarayıcı yenisini alır
+const VERSION = createHash('md5').update(['app.js', 'i18n.js', 'styles.css'].map((f) => fs.readFileSync(f, 'utf8').replace(/\r/g, '')).join('')).digest('hex').slice(0, 10);
 const ASSETS = '/assets/';
 const NBSP = '&nbsp;'; // telefon numarası satır sonunda bölünmesin
 
